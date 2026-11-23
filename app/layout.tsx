@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { ModeToggle } from '@/components/mode-toggle';
+import { SiteChrome } from '@/components/site-chrome';
 import 'nes.css/css/nes.min.css';
 import Script from 'next/script';
 
@@ -72,18 +71,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           defaultTheme="system"
           enableSystem
         >
-          <div className="mx-auto py-10 px-4">
-            <header className="hidden">
-              <div className="flex items-center justify-between">
-                <ModeToggle />
-                <nav className="ml-auto text-sm font-medium space-x-6">
-                  <Link href="/">Home</Link>
-                  <Link href="/about">About</Link>
-                </nav>
-              </div>
-            </header>
-            <main className="flex flex-col py-24 justify-center items-center">{children}</main>
-          </div>
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
         <script
           type="application/ld+json"
