@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ModeToggle } from '@/components/mode-toggle';
 
 // Standalone product pages (own branding, no t31k.com chrome).
-const STANDALONE = ['/northstar'];
+const STANDALONE = ['/northstar', '/offgrid'];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '';
