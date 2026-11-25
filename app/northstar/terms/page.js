@@ -47,8 +47,9 @@ export default function Terms() {
 
       <H2>Purchases</H2>
       <p>
-        North Star is currently free. Any future purchases will be processed by Apple under the
-        App Store&apos;s terms.
+        North Star is free to download. North Star Lifetime is an optional one-time purchase
+        processed by Apple, and the price is shown before you buy. It does not renew. You can
+        restore it on devices that use the same Apple Account. Refunds are handled by Apple.
       </p>
 
       <H2>Changes</H2>

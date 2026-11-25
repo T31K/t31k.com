@@ -44,20 +44,26 @@ export default function Privacy() {
 
       <H2>Analytics and tracking</H2>
       <p>
-        North Star contains no analytics, advertising or tracking SDKs, and we do not collect
-        usage data.
+        North Star contains no advertising and does not track you across other apps or websites.
+        Apart from the purchase information described below, we do not collect usage data.
       </p>
 
       <H2>Purchases</H2>
       <p>
-        North Star is currently free with no in-app purchases. If purchases are added later,
-        they will be handled by Apple, and this policy will be updated.
+        North Star is free to download and offers an optional one-time purchase, North Star
+        Lifetime. Purchases are processed by Apple, and we never see your payment details. We use
+        RevenueCat to confirm and restore purchases. The app contacts RevenueCat when it opens,
+        including before any purchase. RevenueCat receives a random app user ID, purchase history
+        and technical details such as device type, OS version, country and IP address, under its
+        own privacy policy. We use this to unlock what you bought and to understand sales.
       </p>
 
       <H2>Deleting your data</H2>
       <p>
         Everything lives on your device. Deleting a chat removes it, and deleting the app
-        removes all of North Star&apos;s data, including downloaded models.
+        removes all of North Star&apos;s data, including downloaded models. To ask about purchase
+        records held by RevenueCat, or to have them deleted, email us. Apple keeps its own purchase
+        records.
       </p>
 
       <H2>Children</H2>

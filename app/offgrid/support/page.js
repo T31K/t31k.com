@@ -12,7 +12,7 @@ export default function Support() {
 
       <H2>Does it work with no internet?</H2>
       <p>
-        Yes. Once a model is on your phone, you can chat with it in airplane mode. You need a
+        Yes. Once a model is on your phone, you can chat with it anywhere. You need a
         connection to download models and to buy or restore a purchase.
       </p>
 
