@@ -100,7 +100,7 @@
 
   function cover() {
     const c = C.cover;
-    const p = sheet("cover", "#e8304f", "#2233a8");
+    const p = sheet("cover", "#2233a8", "#2233a8");
     const s = el("div", "sheet");
     s.append(
       el("h1", "", c.title),
@@ -258,7 +258,8 @@
   // Shrink the polaroid and writing until long text fits a short phone
   function fit(node) {
     const box = node.querySelector(".sheet") || node;
-    const end = box.lastElementChild;
+    // Swiper adds a full-height shadow layer to each card, which isn't content
+    const end = [...box.children].filter((c) => !c.matches("[class*='swiper-slide-shadow']")).pop();
     const room = parseFloat(getComputedStyle(box).paddingBottom) || 0;
     // On the cover, that bottom padding is the part hidden behind the envelope
     const spills = () => end.offsetTop + end.offsetHeight > box.clientHeight - room + 1;

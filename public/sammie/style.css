@@ -283,11 +283,15 @@ h1, h2 {
   height: 48px;
   margin-top: -17px;
   border: 0;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='82' font-size='84' text-anchor='middle'>❤️</text></svg>") center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 58'><path d='M31 55C12 41 3 31 3 19 3 9 10 3 18 3c6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 16 0 12-9 22-28 36Z' fill='%23e8304f'/></svg>") center / contain no-repeat;
 }
 .rate input::-moz-range-track { height: 14px; border-radius: 99px; background: #fff; }
 .rate input::-moz-range-progress { height: 14px; border-radius: 99px; background: #e8304f; }
-.rate .score { font-family: var(--round); font-size: min(9.5vw, 44px, 5.4vh); color: #d11a3c; }
+.rate p:first-child { text-wrap: balance; }
+/* One fixed line, so "5/5 bestest ever" arriving moves nothing */
+.rate .score { font-family: var(--round); font-size: min(7.6vw, 36px, 4.8vh); line-height: 1.4; height: 1.4em; white-space: nowrap; color: #d11a3c; }
 
 /* 2027 */
 
