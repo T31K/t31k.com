@@ -34,7 +34,7 @@ window.CONTENT = {
         ["Hands held", "0.23 seconds"],
         ["Hugs", "1"],
         ["Kisses", "0"],
-        ["Threats to jump out of my car", "1"],
+        ["Burgers shared", "0"],
       ],
     },
     {
