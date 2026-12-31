@@ -85,7 +85,6 @@ window.CONTENT = {
       caption: "She was looking at the ball but I'm looking at her",
     },
     {
-      title: "Movie night",
       photo: "sunday.jpg",
       video: "sunday.mp4",
       emoji: "🎬",
