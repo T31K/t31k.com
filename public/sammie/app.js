@@ -132,7 +132,6 @@
     const dl = el("dl", "rows");
     list.forEach(([k, v]) => {
       const row = el("div");
-      row.className = "later";
       row.append(el("dt", "", k), el("dd", "", v));
       dl.append(row);
     });
@@ -210,30 +209,6 @@
     }
   }
 
-  // Stats come up one per tap or swipe. Each helper says whether it had one to move.
-  function announce() {
-    $("announce").textContent = [...cur.querySelectorAll("h1, h2, p, .caption, dl > div:not(.later)")]
-      .map((n) => [...n.children].map((c) => c.textContent).join(": ") || n.textContent)
-      .filter(Boolean).join(". ");
-  }
-
-  function reveal() {
-    const row = cur.querySelector(".later");
-    if (!row) return false;
-    cur.style.transform = "";
-    row.classList.remove("later");
-    announce();
-    return true;
-  }
-
-  function unreveal() {
-    const row = [...cur.querySelectorAll(".day .rows > div, .rows > div")].filter((r) => !r.classList.contains("later")).pop();
-    if (!row) return false;
-    row.classList.add("later");
-    announce();
-    return true;
-  }
-
   function settle() {
     if (at > 0) loadClips();
     under?.setAttribute("aria-hidden", "true");
@@ -247,12 +222,14 @@
     const page = cur;
     requestAnimationFrame(() => requestAnimationFrame(() => page.classList.add("on")));
 
-    announce();
+    $("announce").textContent = [...cur.querySelectorAll("h1, h2, p, .caption, dl > div")]
+      .map((n) => [...n.children].map((c) => c.textContent).join(": ") || n.textContent)
+      .filter(Boolean).join(". ");
     if (at === last) party(cur); else stopParty();
   }
 
   function next(dir = -1, from = "translate(0,0) rotate(0deg)") {
-    if (at >= last || reveal()) return;
+    if (at >= last) return;
     const gone = cur;
     cur = under;
     at += 1;
@@ -269,13 +246,11 @@
   }
 
   function back() {
-    if (unreveal() || at === 0) return;
+    if (at === 0) return;
     under?.remove();
     under = cur;
     at -= 1;
     cur = mount(at);
-    // A page she has already read comes back with everything showing
-    cur.querySelectorAll(".later").forEach((row) => row.classList.remove("later"));
     settle();
     const from = calm
       ? [{ opacity: 0 }, { opacity: 1 }]

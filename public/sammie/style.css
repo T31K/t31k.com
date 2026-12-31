@@ -239,9 +239,13 @@ h1, h2 {
   font-size: min(7vw, 32px, 4.2vh);
   line-height: 1;
 }
-/* Waiting stats keep their space, so nothing jumps when they appear */
-.rows > div { transition: opacity .25s, transform .25s; }
-.rows > div.later { opacity: 0; transform: translateY(8px); }
+/* Stats arrive by themselves, one after another, once the page is showing */
+.rows > div { opacity: 0; transform: translateY(8px); }
+.on .rows > div { opacity: 1; transform: none; transition: opacity .3s var(--wait), transform .3s var(--wait); }
+.rows > div:nth-child(1) { --wait: .7s; }
+.rows > div:nth-child(2) { --wait: 1.4s; }
+.rows > div:nth-child(3) { --wait: 2.1s; }
+.rows > div:nth-child(4) { --wait: 2.8s; }
 .rows dd { flex: none; margin: 0; color: var(--red); }
 .day .rows { margin-top: 10px; }
 .day .rows > div {
