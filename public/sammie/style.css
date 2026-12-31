@@ -4,9 +4,15 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Caveat";
-  src: url("/sammie/fonts/caveat.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Papernotes";
+  src: url("/sammie/fonts/papernotes.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Papernotes";
+  src: url("/sammie/fonts/papernotes-bold.woff2") format("woff2");
+  font-weight: 500 900;
   font-display: swap;
 }
 
@@ -14,7 +20,7 @@
 
 :root {
   --round: "Bagel Fat One", system-ui, sans-serif;
-  --pen: "Caveat", "Bradley Hand", cursive;
+  --pen: "Papernotes", "Bradley Hand", cursive;
   --edge: 5px;
 }
 
