@@ -210,6 +210,7 @@ h1, h2 {
 .on .shot > * { filter: none; transition: filter 3.4s .6s ease-out; }
 
 .caption {
+  text-wrap: balance;
   display: grid;
   place-items: center;
   min-height: calc(min(16vw, 76px, 9vh) * var(--fit));
