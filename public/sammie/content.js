@@ -60,7 +60,7 @@ window.CONTENT = {
       ],
     },
     {
-      title: "Christmas sneaky link",
+      title: "Christmas",
       photo: "christmas.jpg",
       ratio: "1080 / 1187",
       emoji: "🎄",
