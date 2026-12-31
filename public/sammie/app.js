@@ -25,7 +25,7 @@
   }
 
   function sheet(cls, bg, ink) {
-    const p = el("section", `page ${cls}`);
+    const p = el("section", `page swiper-slide ${cls}`);
     p.style.setProperty("--bg", bg);
     p.style.setProperty("--ink", ink);
     return p;
@@ -47,6 +47,7 @@
     }
   }
 
+  // Every card exists from the start, so media addresses wait in data-* until wanted
   function shot(day) {
     const box = el("div", "shot");
     const emoji = () => el("span", "", day.emoji);
@@ -59,13 +60,13 @@
       v.playsInline = true;
       v.setAttribute("muted", "");
       v.setAttribute("playsinline", "");
-      v.preload = "auto";
-      v.poster = C.media + day.photo;
-      v.src = clips[day.video] || C.media + day.video;
+      v.preload = "none";
+      v.dataset.poster = C.media + day.photo;
+      v.dataset.clip = day.video;
       box.append(v);
     } else if (day.photo) {
       const img = el("img");
-      img.src = C.media + day.photo;
+      img.dataset.src = C.media + day.photo;
       img.alt = day.caption || "Photo from the day";
       img.draggable = false;
       img.onerror = () => img.replaceWith(emoji());
@@ -74,6 +75,25 @@
       box.append(emoji());
     }
     return box;
+  }
+
+  function loadStills(page) {
+    page.querySelectorAll("img[data-src]").forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute("data-src");
+    });
+    page.querySelectorAll("video[data-poster]").forEach((v) => {
+      v.poster = v.dataset.poster;
+      v.removeAttribute("data-poster");
+    });
+  }
+
+  function loadVideo(page) {
+    page.querySelectorAll("video[data-clip]").forEach((v) => {
+      v.preload = "auto";
+      v.src = clips[v.dataset.clip] || C.media + v.dataset.clip;
+      v.removeAttribute("data-clip");
+    });
   }
 
   /* Pages */
@@ -144,7 +164,7 @@
     const p = sheet("rating", "#ffe27a", "#2233a8");
 
     const list = el("img", "list");
-    list.src = C.media + r.photo;
+    list.dataset.src = C.media + r.photo;
     list.alt = r.alt;
     list.draggable = false;
 
@@ -174,7 +194,8 @@
     bar.addEventListener("input", () => { cancelAnimationFrame(climbing); show(); });
     ["change", "pointerup", "pointercancel", "touchend"].forEach((t) => bar.addEventListener(t, settleOnFive));
 
-    const rate = el("div", "rate");
+    // Swiper leaves anything with this class alone, so dragging the heart keeps the card still
+    const rate = el("div", "rate swiper-no-swiping");
     rate.append(el("p", "", r.ask), bar, score);
     p.append(list, rate);
     return p;
@@ -200,7 +221,7 @@
     return p;
   }
 
-  const pages = [cover, ...C.days.map((d, i) => () => day(d, i)), rating, finale];
+  const pages = [cover(), ...C.days.map(day), rating(), finale()];
   const last = pages.length - 1;
 
   /* Background music. It downloads and starts on her first touch, then loops. */
@@ -221,20 +242,18 @@
     else if (playing) music.play()?.catch(() => {});
   });
 
-  /* Turning pages */
+  /* The stack of cards */
 
-  let at = 0;
-  let cur = null;
-  let under = null;
+  const wrapper = el("div", "swiper-wrapper");
+  wrapper.append(...pages);
+  stack.append(wrapper);
 
-  function mount(i) {
-    if (i > last) return null;
-    const node = pages[i]();
-    node.style.zIndex = pages.length - i;
-    stack.append(node);
-    fit(node);
-    return node;
-  }
+  const swiper = new Swiper(stack, {
+    effect: "cards",
+    cardsEffect: { perSlideOffset: 9, perSlideRotate: 2, slideShadows: true },
+    speed: calm ? 0 : 420,
+    grabCursor: true,
+  });
 
   // Shrink the polaroid and writing until long text fits a short phone
   function fit(node) {
@@ -250,25 +269,32 @@
       node.style.setProperty("--fit", f);
     }
   }
+  const fitAll = () => pages.forEach(fit);
 
-  // Pages stay put until the last stat has arrived (matches the delays in style.css)
-  let busyUntil = 0;
-  const populating = () => performance.now() < busyUntil;
+  // Cards stay put until the last stat has arrived (matches the delays in style.css)
+  let release = 0;
+  const hold = (held) => { swiper.allowSlideNext = swiper.allowSlidePrev = !held; };
 
-  function settle() {
+  function show_() {
+    const at = swiper.activeIndex;
+    const cur = pages[at];
     if (at > 0) loadClips();
-    const stats = cur.querySelectorAll(".rows > div").length;
-    busyUntil = stats ? performance.now() + stats * 700 + 300 : 0;
-    under?.setAttribute("aria-hidden", "true");
-    cur.removeAttribute("aria-hidden");
-    if (under) under.inert = true;
-    cur.inert = false;
+    [cur, pages[at + 1]].filter(Boolean).forEach((p) => { loadStills(p); loadVideo(p); });
+
+    // A card she has already read lets her move on straight away
+    const stats = cur.classList.contains("on") ? 0 : cur.querySelectorAll(".rows > div").length;
+    clearTimeout(release);
+    hold(stats > 0);
+    if (stats) release = setTimeout(() => hold(false), stats * 700 + 300);
+
+    pages.forEach((p, i) => {
+      p.inert = i !== at;
+      if (i !== at) p.querySelector("video")?.pause();
+    });
     // If the phone refuses to autoplay (low power mode), the still stays up
-    under?.querySelector("video")?.pause();
     if (!calm) cur.querySelector("video")?.play()?.catch(() => {});
     // Let the undeveloped film paint first, then develop it
-    const page = cur;
-    requestAnimationFrame(() => requestAnimationFrame(() => page.classList.add("on")));
+    requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add("on")));
 
     $("announce").textContent = [...cur.querySelectorAll("h1, h2, p, .caption, dl > div")]
       .map((n) => [...n.children].map((c) => c.textContent).join(": ") || n.textContent)
@@ -276,115 +302,38 @@
     if (at === last) party(cur); else stopParty();
   }
 
-  function next(dir = -1, from = "translate(0,0) rotate(0deg)") {
-    if (at >= last || populating()) return void (cur.style.transform = "");
-    const gone = cur;
-    cur = under;
-    at += 1;
-    gone.inert = true;
-    settle();
-    under = mount(at + 1);
-    if (under) under.inert = true;
+  swiper.on("slideChange", () => {
     navigator.vibrate?.(12);
-    const to = calm
-      ? [{ opacity: 1 }, { opacity: 0 }]
-      : [{ transform: from }, { transform: `translate(${dir * 125}%, 8%) rotate(${dir * 16}deg)` }];
-    gone.animate(to, { duration: calm ? 200 : 380, easing: "cubic-bezier(.3,.1,.6,1)", fill: "forwards" })
-      .onfinish = () => gone.remove();
-  }
+    show_();
+  });
 
-  function back() {
-    if (at === 0 || populating()) return;
-    under?.remove();
-    under = cur;
-    at -= 1;
-    cur = mount(at);
-    settle();
-    const from = calm
-      ? [{ opacity: 0 }, { opacity: 1 }]
-      : [{ transform: "translate(-125%, 8%) rotate(-16deg)" }, { transform: "none" }];
-    cur.animate(from, { duration: calm ? 200 : 360, easing: "cubic-bezier(.2,.8,.3,1)" });
-  }
+  // Tap the left edge to go back, anywhere else to go on
+  swiper.on("tap", (_, e) => {
+    if (e.target.closest?.("button, .rate")) return;
+    const point = e.changedTouches?.[0] || e;
+    if (swiper.activeIndex === last) return burst(point.clientX, point.clientY);
+    const box = stack.getBoundingClientRect();
+    if (point.clientX - box.left < box.width * 0.28) swiper.slidePrev();
+    else swiper.slideNext();
+  });
 
   function restart() {
-    stopParty();
-    stack.replaceChildren();
-    at = 0;
-    cur = mount(0);
-    under = mount(1);
-    settle();
-  }
-
-  /* Touch */
-
-  let drag = null;
-
-  letter.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button, .rate") || !e.isPrimary) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, moved: false };
-    try { letter.setPointerCapture(e.pointerId); } catch {}
-  });
-
-  letter.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    drag.dx = e.clientX - drag.x;
-    drag.dy = e.clientY - drag.y;
-    if (Math.hypot(drag.dx, drag.dy) > 8) drag.moved = true;
-    // Rightward drags go back, so the page only follows the thumb to the left
-    if (drag.moved && at < last && !calm && !populating()) cur.style.transform = pose(drag);
-  });
-
-  const pose = (d) => {
-    const x = Math.min(d.dx, 0);
-    return `translate(${x}px, ${d.dy * 0.15}px) rotate(${x * 0.04}deg)`;
-  };
-
-  letter.addEventListener("pointerup", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = drag;
-    drag = null;
-    const box = letter.getBoundingClientRect();
-    if (!d.moved) {
-      if (at === last) burst(e.clientX, e.clientY);
-      else if (e.clientX - box.left < box.width * 0.28) back();
-      else next();
-      return;
-    }
-    const speed = d.dx / Math.max(performance.now() - d.t, 1);
-    const flick = Math.abs(d.dx) > Math.abs(d.dy);
-    if (flick && (d.dx < -80 || speed < -0.45)) {
-      next(-1, pose(d));
-    } else if (flick && (d.dx > 60 || speed > 0.45)) {
-      cur.style.transform = "";
-      back();
-    } else {
-      springBack(d);
-    }
-  });
-
-  letter.addEventListener("pointercancel", () => {
-    if (drag) springBack(drag);
-    drag = null;
-  });
-
-  function springBack(d) {
-    if (at === last) return;
-    cur.style.transform = "";
-    if (!calm) cur.animate([{ transform: pose(d) }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+    hold(false);
+    pages.forEach((p) => p.classList.remove("on"));
+    swiper.slideTo(0, 0);
   }
 
   addEventListener("keydown", (e) => {
     if (e.target.closest?.("button, input")) return;
     if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
       e.preventDefault();
-      if (at === last) burst(innerWidth / 2, innerHeight * 0.3); else next();
+      if (swiper.activeIndex === last) burst(innerWidth / 2, innerHeight * 0.3); else swiper.slideNext();
     }
-    if (e.key === "ArrowLeft") back();
+    if (e.key === "ArrowLeft") swiper.slidePrev();
   });
 
   addEventListener("resize", () => {
-    if (cur) fit(cur);
-    if (under) fit(under);
+    fitAll();
     if (show) sizeSky();
   });
 
@@ -419,7 +368,8 @@
   function burst(clientX, clientY) {
     if (!show || calm || show.bits.length > 700) return;
     const box = show.canvas.getBoundingClientRect();
-    explode(clientX - box.left, clientY - box.top, Math.random() < 0.5);    navigator.vibrate?.(10);
+    explode(clientX - box.left, clientY - box.top, Math.random() < 0.5);
+    navigator.vibrate?.(10);
   }
 
   function explode(x, y, heart) {
@@ -470,11 +420,10 @@
 
   /* Start. The cover shows first, then every photo loads behind it. */
 
-  const loadPhotos = () => C.days.flatMap((d) => [d.photo, ...(d.more || [])]).concat(C.rating.photo).filter(Boolean)
-    .forEach((photo) => { new Image().src = C.media + photo; });
-  if (document.readyState === "complete") loadPhotos();
-  else addEventListener("load", loadPhotos, { once: true });
-
-  restart();
-  document.fonts?.ready.then(() => { fit(cur); if (under) fit(under); });
+  fitAll();
+  show_();
+  const loadAll = () => pages.forEach(loadStills);
+  if (document.readyState === "complete") loadAll();
+  else addEventListener("load", loadAll, { once: true });
+  document.fonts?.ready.then(fitAll);
 })();

@@ -49,34 +49,32 @@ body {
 .letter:active { cursor: grabbing; }
 .letter:focus-visible { box-shadow: 0 0 0 4px #ffe27a; }
 
-.stack { position: relative; flex: 1; min-height: 0; }
+/* The card stack, with room around it for the cards peeking out behind */
+.stack.swiper {
+  flex: 1;
+  min-height: 0;
+  width: auto;
+  margin: calc(14px + env(safe-area-inset-top)) 28px calc(22px + env(safe-area-inset-bottom));
+  overflow: visible;
+}
 
 /* Every page */
 
 .page {
   --fit: 1;
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: calc(30px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom));
+  padding: 22px 20px 30px;
   overflow: hidden;
-  background: #e8304f;
-  color: var(--ink);
-  will-change: transform;
-}
-/* The screen stays one red; each page's colour is a card sitting on it */
-html, body, .letter { background: #e8304f; }
-.page::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
   background: var(--bg);
-  border-radius: 10px;
-  box-shadow: 0 6px 0 #a3142f55;
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px -8px #0006;
 }
-.cover::before { display: none; }
+/* The screen stays one red; each page is a card sitting on it */
+html, body, .letter { background: #e8304f; }
+.letter { overflow: hidden; }
 
 h1, h2 {
   font-family: var(--round);
@@ -295,7 +293,7 @@ h1, h2 {
   margin: 0 0 auto;
   text-align: center;
   font-family: var(--round);
-  font-size: calc(min(33vw, 170px, 24vh) * var(--fit));
+  font-size: calc(min(29vw, 160px, 22vh) * var(--fit));
   line-height: 1;
   letter-spacing: -.04em;
   color: #ffe27a;
