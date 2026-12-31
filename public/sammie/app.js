@@ -3,7 +3,6 @@
   const $ = (id) => document.getElementById(id);
   const letter = $("letter");
   const stack = $("stack");
-  const edges = $("edges");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Stationery for each day: paper, ink, red pen, tape
@@ -237,11 +236,6 @@
 
   function settle() {
     if (at > 0) loadClips();
-    // iOS tints its bars from theme-color (older Safari) or the page background (newer)
-    const paper = cur.style.getPropertyValue("--bg");
-    document.querySelector('meta[name="theme-color"]').content = paper;
-    document.documentElement.style.backgroundColor = paper;
-    document.body.style.backgroundColor = paper;
     under?.setAttribute("aria-hidden", "true");
     cur.removeAttribute("aria-hidden");
     if (under) under.inert = true;
@@ -252,13 +246,6 @@
     // Let the undeveloped film paint first, then develop it
     const page = cur;
     requestAnimationFrame(() => requestAnimationFrame(() => page.classList.add("on")));
-
-    const colours = ["#e8304f", ...C.days.map((_, i) => PAPER[i % PAPER.length][0]), "#14154d"];
-    edges.replaceChildren(...colours.slice(at + 1).map((c) => {
-      const i = el("i");
-      i.style.background = c;
-      return i;
-    }));
 
     announce();
     if (at === last) party(cur); else stopParty();

@@ -51,10 +51,6 @@ body {
 
 .stack { position: relative; flex: 1; min-height: 0; }
 
-/* Paper edges of the pages still to come */
-.edges { flex: none; padding-bottom: env(safe-area-inset-bottom); }
-.edges i { display: block; height: var(--edge); }
-
 /* Every page */
 
 .page {
@@ -63,12 +59,24 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(20px + env(safe-area-inset-top)) 24px 48px;
+  padding: calc(30px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom));
   overflow: hidden;
-  background: var(--bg);
+  background: #e8304f;
   color: var(--ink);
   will-change: transform;
 }
+/* The screen stays one red; each page's colour is a card sitting on it */
+html, body, .letter { background: #e8304f; }
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 0 #a3142f55;
+}
+.cover::before { display: none; }
 
 h1, h2 {
   font-family: var(--round);
