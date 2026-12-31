@@ -251,8 +251,14 @@
     }
   }
 
+  // Pages stay put until the last stat has arrived (matches the delays in style.css)
+  let busyUntil = 0;
+  const populating = () => performance.now() < busyUntil;
+
   function settle() {
     if (at > 0) loadClips();
+    const stats = cur.querySelectorAll(".rows > div").length;
+    busyUntil = stats ? performance.now() + stats * 700 + 300 : 0;
     under?.setAttribute("aria-hidden", "true");
     cur.removeAttribute("aria-hidden");
     if (under) under.inert = true;
@@ -271,7 +277,7 @@
   }
 
   function next(dir = -1, from = "translate(0,0) rotate(0deg)") {
-    if (at >= last) return;
+    if (at >= last || populating()) return void (cur.style.transform = "");
     const gone = cur;
     cur = under;
     at += 1;
@@ -288,7 +294,7 @@
   }
 
   function back() {
-    if (at === 0) return;
+    if (at === 0 || populating()) return;
     under?.remove();
     under = cur;
     at -= 1;
@@ -325,7 +331,7 @@
     drag.dy = e.clientY - drag.y;
     if (Math.hypot(drag.dx, drag.dy) > 8) drag.moved = true;
     // Rightward drags go back, so the page only follows the thumb to the left
-    if (drag.moved && at < last && !calm) cur.style.transform = pose(drag);
+    if (drag.moved && at < last && !calm && !populating()) cur.style.transform = pose(drag);
   });
 
   const pose = (d) => {
