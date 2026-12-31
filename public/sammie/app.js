@@ -132,6 +132,7 @@
     const dl = el("dl", "rows");
     list.forEach(([k, v]) => {
       const row = el("div");
+      row.className = "later";
       row.append(el("dt", "", k), el("dd", "", v));
       dl.append(row);
     });
@@ -179,34 +180,6 @@
     else if (playing) music.play()?.catch(() => {});
   });
 
-  /* The paper swipe. Phones only allow sound after the first touch. */
-
-  const Audio_ = window.AudioContext || window.webkitAudioContext;
-  const audio = Audio_ ? new Audio_() : null;
-  let flip = null;
-
-  if (audio) {
-    fetch("/sammie/sounds/flip.mp3")
-      .then((res) => res.arrayBuffer())
-      // Callback form: older iPhones don't return a promise here
-      .then((data) => audio.decodeAudioData(data, (clip) => { flip = clip; }, () => {}))
-      .catch(() => {});
-    const wake = () => { if (audio.state !== "running") audio.resume(); };
-    ["pointerup", "touchend", "click", "keydown"].forEach((t) => addEventListener(t, wake, true));
-    document.addEventListener("visibilitychange", () => { if (document.hidden) audio.suspend(); else audio.resume(); });
-  }
-
-  function swish() {
-    if (!audio || !flip) return;
-    const src = audio.createBufferSource();
-    const gain = audio.createGain();
-    src.buffer = flip;
-    gain.gain.value = 0.7;
-    src.connect(gain);
-    gain.connect(audio.destination);
-    src.start();
-  }
-
   /* Turning pages */
 
   let at = 0;
@@ -237,8 +210,31 @@
     }
   }
 
-  function settle(turned = true) {
-    if (turned) swish();
+  // Stats come up one per tap or swipe. Each helper says whether it had one to move.
+  function announce() {
+    $("announce").textContent = [...cur.querySelectorAll("h1, h2, p, .caption, dl > div:not(.later)")]
+      .map((n) => [...n.children].map((c) => c.textContent).join(": ") || n.textContent)
+      .filter(Boolean).join(". ");
+  }
+
+  function reveal() {
+    const row = cur.querySelector(".later");
+    if (!row) return false;
+    cur.style.transform = "";
+    row.classList.remove("later");
+    announce();
+    return true;
+  }
+
+  function unreveal() {
+    const row = [...cur.querySelectorAll(".day .rows > div, .rows > div")].filter((r) => !r.classList.contains("later")).pop();
+    if (!row) return false;
+    row.classList.add("later");
+    announce();
+    return true;
+  }
+
+  function settle() {
     if (at > 0) loadClips();
     // iOS tints its bars from theme-color (older Safari) or the page background (newer)
     const paper = cur.style.getPropertyValue("--bg");
@@ -263,14 +259,12 @@
       return i;
     }));
 
-    $("announce").textContent = [...cur.querySelectorAll("h1, h2, p, .caption, dl > div")]
-      .map((n) => [...n.children].map((c) => c.textContent).join(": ") || n.textContent)
-      .filter(Boolean).join(". ");
+    announce();
     if (at === last) party(cur); else stopParty();
   }
 
   function next(dir = -1, from = "translate(0,0) rotate(0deg)") {
-    if (at >= last) return;
+    if (at >= last || reveal()) return;
     const gone = cur;
     cur = under;
     at += 1;
@@ -287,11 +281,13 @@
   }
 
   function back() {
-    if (at === 0) return;
+    if (unreveal() || at === 0) return;
     under?.remove();
     under = cur;
     at -= 1;
     cur = mount(at);
+    // A page she has already read comes back with everything showing
+    cur.querySelectorAll(".later").forEach((row) => row.classList.remove("later"));
     settle();
     const from = calm
       ? [{ opacity: 0 }, { opacity: 1 }]
@@ -300,13 +296,12 @@
   }
 
   function restart() {
-    const first = !cur;
     stopParty();
     stack.replaceChildren();
     at = 0;
     cur = mount(0);
     under = mount(1);
-    settle(!first);
+    settle();
   }
 
   /* Touch */

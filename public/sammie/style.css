@@ -231,6 +231,9 @@ h1, h2 {
   font-size: min(7vw, 32px, 4.2vh);
   line-height: 1;
 }
+/* Waiting stats keep their space, so nothing jumps when they appear */
+.rows > div { transition: opacity .25s, transform .25s; }
+.rows > div.later { opacity: 0; transform: translateY(8px); }
 .rows dd { flex: none; margin: 0; color: var(--red); }
 .day .rows { margin-top: 10px; }
 .day .rows > div {
@@ -254,7 +257,7 @@ h1, h2 {
   color: #ffe27a;
 }
 .finale h2 { margin-bottom: 12px; font-size: min(10.5vw, 50px); }
-.finale .from { margin-top: 10px; text-align: right;font-size: min(9vw, 42px); line-height: 1; color: #ff9db8; }
+.finale .from { margin-top: 10px; text-align: right; font-size: min(9vw, 42px); line-height: 1; color: #ff9db8; }
 .finale footer {
   display: flex;
   justify-content: space-between;
