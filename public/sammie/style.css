@@ -63,7 +63,7 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(20px + env(safe-area-inset-top)) 24px 20px;
+  padding: calc(20px + env(safe-area-inset-top)) 24px 48px;
   overflow: hidden;
   background: var(--bg);
   color: var(--ink);
@@ -125,7 +125,7 @@ h1, h2 {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 16px;
+  bottom: 36px;
   text-align: center;
   font-size: 25px;
   line-height: 1;
@@ -136,7 +136,6 @@ h1, h2 {
 
 .day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
 .day-head h2 { font-size: min(10vw, 48px); }
-.day-head p { font-size: min(6.8vw, 28px); line-height: 1; white-space: nowrap; }
 
 .polaroid {
   position: relative;
@@ -249,13 +248,13 @@ h1, h2 {
   margin: 0 0 auto;
   text-align: center;
   font-family: var(--round);
-  font-size: calc(min(40vw, 192px, 26vh) * var(--fit));
+  font-size: calc(min(33vw, 170px, 24vh) * var(--fit));
   line-height: 1;
   letter-spacing: -.04em;
   color: #ffe27a;
 }
 .finale h2 { margin-bottom: 12px; font-size: min(10.5vw, 50px); }
-.finale .from { margin-top: 10px; font-size: min(9vw, 42px); line-height: 1; color: #ff9db8; }
+.finale .from { margin-top: 10px; text-align: right;font-size: min(9vw, 42px); line-height: 1; color: #ff9db8; }
 .finale footer {
   display: flex;
   justify-content: space-between;

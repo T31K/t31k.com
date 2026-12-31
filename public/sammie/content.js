@@ -2,12 +2,11 @@
 // Anything still in [square brackets] is a blank to fill in.
 //
 // Each day:
-//   date     sets the weekday and date on the page
+//   title    the heading on the page
 //   photo    file name in the R2 folder, "day1.jpg" (leave "" and the emoji shows instead)
 //   ratio    "width / height" if the photo shouldn't be square (optional)
 //   video    a short square clip that loops silently in the polaroid (optional)
 //   more     two extra photos, shown as small polaroids underneath (optional)
-//   title    replaces the weekday, for a second page on the same date (optional)
 //   emoji    stands in until there's a photo
 //   stats    [["Kisses", "0"], ...]
 //   caption  handwritten on the polaroid (optional)
@@ -28,7 +27,7 @@ window.CONTENT = {
 
   days: [
     {
-      date: "2026-12-22",
+      title: "Infant stage",
       photo: "day1.jpg",
       emoji: "🍟",
       stats: [
@@ -39,7 +38,7 @@ window.CONTENT = {
       ],
     },
     {
-      date: "2026-12-23",
+      title: "Getting rekt at pool",
       photo: "day2.jpg",
       emoji: "🎱",
       stats: [
@@ -49,8 +48,7 @@ window.CONTENT = {
       ],
     },
     {
-      date: "2026-12-23",
-      title: "That night",
+      title: "Movie night",
       photo: "day2-night.jpg",
       video: "day2-night.mp4",
       emoji: "🍿",
@@ -62,16 +60,14 @@ window.CONTENT = {
       ],
     },
     {
-      date: "2026-12-25",
-      title: "Christmas",
+      title: "Christmas sneaky link",
       photo: "christmas.jpg",
       ratio: "1080 / 1187",
       emoji: "🎄",
       text: "No photo, but the screenshots can tell how happy u were",
     },
     {
-      date: "2026-12-26",
-      title: "Saturday golf",
+      title: "First golf date",
       photo: "golf.jpg",
       video: "golf.mp4",
       more: ["golf-faces.jpg", "golf-shoes.jpg"],
@@ -83,7 +79,7 @@ window.CONTENT = {
       ],
     },
     {
-      date: "2026-12-27",
+      title: "Movie night",
       photo: "sunday.jpg",
       video: "sunday.mp4",
       emoji: "🎬",

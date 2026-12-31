@@ -108,12 +108,8 @@
     p.style.setProperty("--tape", tape);
     p.style.setProperty("--tilt", `${TILT[i % TILT.length]}deg`);
 
-    const date = new Date(`${d.date}T12:00:00`);
     const head = el("header", "day-head");
-    head.append(
-      el("h2", "", d.title || date.toLocaleDateString("en-GB", { weekday: "long" })),
-      el("p", "", date.toLocaleDateString("en-GB", { day: "numeric", month: "long" })),
-    );
+    head.append(el("h2", "", d.title));
 
     const pol = el("figure", "polaroid");
     pol.append(shot(d), el("figcaption", "caption", d.caption));
