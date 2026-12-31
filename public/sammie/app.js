@@ -244,6 +244,11 @@
   function settle(turned = true) {
     if (turned) swish();
     if (at > 0) loadClips();
+    // iOS tints its bars from theme-color (older Safari) or the page background (newer)
+    const paper = cur.style.getPropertyValue("--bg");
+    document.querySelector('meta[name="theme-color"]').content = paper;
+    document.documentElement.style.backgroundColor = paper;
+    document.body.style.backgroundColor = paper;
     under?.setAttribute("aria-hidden", "true");
     cur.removeAttribute("aria-hidden");
     if (under) under.inert = true;
