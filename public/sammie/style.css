@@ -141,7 +141,9 @@ h1, h2 {
 /* A day */
 
 .day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
-.day-head h2 { font-size: min(10vw, 48px); }
+/* Small enough for one line on most phones, with clear room for the tape below */
+.day-head { margin-bottom: 26px; }
+.day-head h2 { font-size: min(7.6vw, 36px); }
 
 .polaroid {
   position: relative;
