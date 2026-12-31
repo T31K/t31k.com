@@ -138,6 +138,48 @@
     return dl;
   }
 
+  // She can drag the rating anywhere. Letting go sends it straight back to 5.
+  function rating() {
+    const r = C.rating;
+    const p = sheet("rating", "#ffe27a", "#2233a8");
+
+    const list = el("img", "list");
+    list.src = C.media + r.photo;
+    list.alt = r.alt;
+    list.draggable = false;
+
+    const bar = el("input");
+    Object.assign(bar, { type: "range", min: 0, max: 5, step: 0.01, value: 0 });
+    bar.setAttribute("aria-label", r.ask);
+    const score = el("p", "score", "0/5");
+    const show = () => {
+      score.textContent = `${Math.round(bar.value)}/5`;
+      bar.style.setProperty("--filled", `${bar.value * 20}%`);
+    };
+
+    let climbing = 0;
+    const settleOnFive = () => {
+      cancelAnimationFrame(climbing);
+      const from = Number(bar.value);
+      const start = performance.now();
+      const step = (now) => {
+        const t = calm ? 1 : Math.min(Math.max(now - start - 250, 0) / 600, 1);
+        bar.value = from + (5 - from) * t * t;
+        show();
+        if (t < 1) climbing = requestAnimationFrame(step);
+        else score.textContent = r.verdict;
+      };
+      climbing = requestAnimationFrame(step);
+    };
+    bar.addEventListener("input", () => { cancelAnimationFrame(climbing); show(); });
+    ["change", "pointerup", "pointercancel", "touchend"].forEach((t) => bar.addEventListener(t, settleOnFive));
+
+    const rate = el("div", "rate");
+    rate.append(el("p", "", r.ask), bar, score);
+    p.append(list, rate);
+    return p;
+  }
+
   function finale() {
     const f = C.finale;
     const p = sheet("finale", "#14154d", "#ffffff");
@@ -158,7 +200,7 @@
     return p;
   }
 
-  const pages = [cover, ...C.days.map((d, i) => () => day(d, i)), finale];
+  const pages = [cover, ...C.days.map((d, i) => () => day(d, i)), rating, finale];
   const last = pages.length - 1;
 
   /* Background music. It downloads and starts on her first touch, then loops. */
@@ -272,7 +314,7 @@
   let drag = null;
 
   letter.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button") || !e.isPrimary) return;
+    if (e.target.closest("button, .rate") || !e.isPrimary) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, moved: false };
     try { letter.setPointerCapture(e.pointerId); } catch {}
   });
@@ -326,7 +368,7 @@
   }
 
   addEventListener("keydown", (e) => {
-    if (e.target.closest?.("button")) return;
+    if (e.target.closest?.("button, input")) return;
     if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (at === last) burst(innerWidth / 2, innerHeight * 0.3); else next();
@@ -422,7 +464,7 @@
 
   /* Start. The cover shows first, then every photo loads behind it. */
 
-  const loadPhotos = () => C.days.flatMap((d) => [d.photo, ...(d.more || [])]).filter(Boolean)
+  const loadPhotos = () => C.days.flatMap((d) => [d.photo, ...(d.more || [])]).concat(C.rating.photo).filter(Boolean)
     .forEach((photo) => { new Image().src = C.media + photo; });
   if (document.readyState === "complete") loadPhotos();
   else addEventListener("load", loadPhotos, { once: true });

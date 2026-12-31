@@ -92,6 +92,13 @@ window.CONTENT = {
     },
   ],
 
+  rating: {
+    photo: "list.jpg",
+    alt: "tues: pick up sammie. wed: dune. thurs: give sammie gift. fri: 🎄. sat: golf~. sun: confess love & admit defeat",
+    ask: "Rate how well I did the list",
+    verdict: "5/5 bestest ever",
+  },
+
   finale: {
     year: 2027,
     title: "Happy new year, Sammie",

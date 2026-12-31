@@ -253,6 +253,37 @@ h1, h2 {
   font-size: calc(min(6.6vw, 30px, 3.9vh) * var(--fit));
 }
 
+/* Rating */
+
+.rating { justify-content: center; gap: 28px; }
+.list { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 14px -6px #0005; transform: rotate(-2deg); }
+.rate { text-align: center; font-size: min(8vw, 34px, 4.6vh); line-height: 1.05; touch-action: none; }
+.rate input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 56px;
+  margin: 8px 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rate input::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 99px;
+  background: linear-gradient(to right, #e8304f var(--filled, 0%), #fff var(--filled, 0%));
+}
+.rate input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 48px;
+  height: 48px;
+  margin-top: -17px;
+  border: 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='82' font-size='84' text-anchor='middle'>❤️</text></svg>") center / contain no-repeat;
+}
+.rate input::-moz-range-track { height: 14px; border-radius: 99px; background: #fff; }
+.rate input::-moz-range-progress { height: 14px; border-radius: 99px; background: #e8304f; }
+.rate .score { font-family: var(--round); font-size: min(9.5vw, 44px, 5.4vh); color: #d11a3c; }
+
 /* 2027 */
 
 .finale { cursor: pointer; }
