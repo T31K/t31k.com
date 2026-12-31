@@ -114,7 +114,8 @@
     const pol = el("figure", "polaroid");
     pol.append(shot(d), el("figcaption", "caption", d.caption));
 
-    p.append(head, pol);
+    if (d.title) p.append(head);
+    p.append(pol);
     if (d.more) {
       p.classList.add("has-more");
       d.more.forEach((photo) => {

@@ -79,6 +79,12 @@ window.CONTENT = {
       ],
     },
     {
+      photo: "golf-walk.jpg",
+      video: "golf-walk.mp4",
+      emoji: "⛳️",
+      caption: "She was looking at the ball but I'm looking at her",
+    },
+    {
       title: "Movie night",
       photo: "sunday.jpg",
       video: "sunday.mp4",
