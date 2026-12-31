@@ -247,7 +247,8 @@ h1, h2 {
 .rows > div:nth-child(3) { --wait: 2.1s; }
 .rows > div:nth-child(4) { --wait: 2.8s; }
 .rows dd { flex: none; margin: 0; color: var(--red); }
-.day .rows { margin-top: 10px; }
+.day .rows { margin-top: 10px; padding: 0 16px; }
+.rows dt { min-width: 0; }
 .day .rows > div {
   padding: calc(5px * var(--fit)) 0;
   font-size: calc(min(6.6vw, 30px, 3.9vh) * var(--fit));
