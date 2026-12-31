@@ -4,15 +4,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Papernotes";
-  src: url("/sammie/fonts/papernotes.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Papernotes";
-  src: url("/sammie/fonts/papernotes-bold.woff2") format("woff2");
-  font-weight: 500 900;
+  font-family: "Milky Biscuit";
+  src: url("/sammie/fonts/milky-biscuit.otf") format("opentype");
+  font-weight: 400 900;
   font-display: swap;
 }
 
@@ -20,7 +14,7 @@
 
 :root {
   --round: "Bagel Fat One", system-ui, sans-serif;
-  --pen: "Papernotes", "Bradley Hand", cursive;
+  --pen: "Milky Biscuit", "Bradley Hand", cursive;
   --edge: 5px;
 }
 
