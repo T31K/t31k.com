@@ -27,7 +27,7 @@ window.CONTENT = {
 
   days: [
     {
-      title: "Infant stage",
+      title: "Back to Kepong",
       photo: "day1.jpg",
       emoji: "🍟",
       stats: [
